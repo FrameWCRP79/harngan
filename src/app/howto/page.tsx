@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { BackIcon, Mascot } from "@/components/Cute";
+import { Benefits } from "@/components/Benefits";
+import { InstallGuide } from "@/components/InstallGuide";
 
 const BILL = [
   ["ตั้งชื่อบิลและเพิ่มคน", "กด “กินข้าว 1 บิล” ตั้งชื่อ แล้วเพิ่มทุกคนที่มากิน เลือกว่าใครเป็นคนจ่ายร้าน"],
@@ -23,6 +25,7 @@ const FAQ = [
   ["จดผิดทำยังไง", "แตะรายการนั้นเพื่อแก้หรือลบ ยอดทุกคนคำนวณใหม่ทันที"],
   ["เพื่อนต้องมีแอปไหม", "ไม่ต้อง สแกน QR บนจอเรา หรือเปิดลิงก์สรุปที่ส่งเข้า LINE ก็เห็นยอดและ QR ของตัวเอง"],
   ["ข้อมูลเก็บที่ไหน", "อยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่มีการส่งขึ้น server ก่อนเปลี่ยนเครื่องให้ดาวน์โหลดไฟล์สำรองในหน้าตั้งค่า"],
+  ["ทำไมไม่มีใน App Store", "หารกันเป็นเว็บแอป ติดตั้งจากเบราว์เซอร์ได้เลยตามขั้นตอนด้านบน ไม่ต้องโหลดจาก store และอัปเดตเองอัตโนมัติ"],
   ["QR ปลอดภัยไหม", "QR ใช้รับเงินเข้าพร้อมเพย์ของคนรับเท่านั้น ไม่มีรหัสหรือข้อมูลบัญชีอยู่ในนั้น"],
 ];
 
@@ -41,6 +44,8 @@ export default function HowTo() {
           <span className="c-float"><Mascot size={60} /></span>
           <p className="small" style={{ lineHeight: 1.6 }}>จดว่าใครจ่าย ใครกินอะไร แล้วแอปคิดให้ว่าใครต้องโอนให้ใคร พร้อม QR พร้อมเพย์ ไม่ต้องสมัคร</p>
         </div>
+
+        <Benefits />
 
         <div className="seg" role="tablist" aria-label="เลือกโหมด" style={{ gridTemplateColumns: "1fr 1fr" }}>
           <button type="button" role="tab" aria-selected={mode === "bill"} aria-pressed={mode === "bill"} onClick={() => setMode("bill")} style={{ minHeight: 44, fontSize: 14 }}>กินข้าว 1 บิล</button>
@@ -70,6 +75,8 @@ export default function HowTo() {
             </div>
           </div>
         )}
+
+        <InstallGuide variant="full" />
 
         <div className="card">
           <h2 style={{ marginBottom: 4 }}>คำถามที่พบบ่อย</h2>

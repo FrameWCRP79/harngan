@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { BackIcon } from "@/components/Cute";
+import { InstallGuide } from "@/components/InstallGuide";
 import { useToast } from "@/components/ui";
 import { parsePromptPayId } from "@/lib/promptpay";
 import { exportData, importData, saveSettings, useAppData } from "@/lib/store";
@@ -69,11 +70,7 @@ export default function SettingsPage() {
           </label>
         </div>
 
-        <div className="card stack" style={{ gap: 6 }}>
-          <h2>ติดตั้งเป็นแอป</h2>
-          <p className="small muted">iPhone: เปิดใน Safari กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</p>
-          <p className="small muted">Android: เปิดใน Chrome กดเมนู ⋮ แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มลงในหน้าจอหลัก”</p>
-        </div>
+        <InstallGuide variant="full" />
       </section>
       {toast}
     </>

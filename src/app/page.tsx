@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Mascot } from "@/components/Cute";
+import { Benefits } from "@/components/Benefits";
+import { InstallGuide } from "@/components/InstallGuide";
 import { Sheet } from "@/components/ui";
 import { groupStatus, myBalance, thaiDate } from "@/lib/derive";
 import { fmtShort } from "@/lib/money";
@@ -44,7 +46,12 @@ export default function Home() {
         <span className="c-float"><Mascot size={60} /></span>
       </header>
 
-      {!settings.myName && <Onboarding />}
+      {!settings.myName && (
+        <>
+          <div className="pad" style={{ marginTop: 8 }}><Benefits /></div>
+          <Onboarding />
+        </>
+      )}
 
       {settings.myName && (
         <section className="pad" style={{ marginTop: 8 }}>
@@ -59,6 +66,12 @@ export default function Home() {
             </div>
           </div>
         </section>
+      )}
+
+      {settings.myName && (
+        <div className="pad" style={{ marginTop: 12 }}>
+          <InstallGuide variant="card" />
+        </div>
       )}
 
       <section className="pad stack" style={{ marginTop: 14 }}>
