@@ -17,7 +17,8 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { margin: 0; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font: 400 16px/1.5 var(--font);
   color: var(--ink);
@@ -86,7 +87,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 8%); }
 
 /* inputs */
-.input { width: 100%; height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid #ddd8ce; background: #faf8f4; font-size: 15px; }
+.input { width: 100%; height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid #ddd8ce; background: #faf8f4; font-size: 16px; } /* 16px+: iPhone Safari zooms in on smaller fields */
 .input:focus { outline: none; border-color: var(--ink); background: #fff; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field > label, .label { font-size: 14px; font-weight: 600; }
